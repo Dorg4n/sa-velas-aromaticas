@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SA Aromáticas</title>
+
+  <link rel="stylesheet" href="style.css">
+  
+  <script src="script.js" defer></script>
+
+</head>
+<body>
+
+  <div class="modal-login" id="loginModal" aria-hidden="true" role="dialog" aria-labelledby="loginTitle">
+  <div class="modal-card" role="document" aria-modal="true">
+    <button class="modal-close" type="button" aria-label="Fechar" data-login-close>&times;</button>
+
+    <h3 class="modal-title" id="loginTitle">Acesse sua conta</h3>
+
+    <form onsubmit="event.preventDefault(); /* sua ação aqui */">
+      <div class="form-row">
+        <input class="input-lg" type="text" inputmode="email" placeholder="CPF ou E-mail" aria-label="CPF ou E-mail">
+      </div>
+      <div class="form-row">
+        <input class="input-lg" type="password" placeholder="Senha" aria-label="Senha">
+      </div>
+
+      <div class="form-extra">
+        <a class="link-muted" href="#">Esqueci a senha</a>
+        <button class="btn-login" type="submit">ENTRAR</button>
+      </div>
+    </form>
+
+    <div class="modal-bottom">
+      <div class="new-hint">É novo aqui? <a href="#">Cadastre-se</a></div>
+
+      <div class="sso-row" aria-label="Entrar com">
+        <button class="sso-btn" type="button" title="Entrar com Google">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.7 4.7-6.2 8-11.3 8-6.9 0-12.5-5.6-12.5-12.5S17.1 11 24 11c3.2 0 6.1 1.2 8.3 3.3l5.7-5.7C34.6 5.7 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.9C14.4 16.1 18.8 13 24 13c3.2 0 6.1 1.2 8.3 3.3l5.7-5.7C34.6 5.7 29.6 4 24 4 16.2 4 9.4 8.4 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 10.1-2 13.7-5.3l-6.3-5.2C29.2 35.6 26.7 36.5 24 36.5 19 36.5 14.7 33.3 13 28.9l-6.6 5.1C8.5 39.6 15.7 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 2.8-3 5.1-5.6 6.5l6.3 5.2C39 36.4 44 30.8 44 24c0-1.2-.1-2.3-.4-3.5z"/>
+          </svg>
+        </button>
+        <button class="sso-btn" type="button" title="Entrar com Apple">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2c0 1.3-1 2.9-2.7 3.1-.2-1.6 1.3-3.1 2.7-3.1zM20.7 17.2c-.5 1.2-.8 1.7-1.6 2.7-1 1.1-2.1 2.3-3.6 2.3-1.5 0-1.9-.7-3.6-.7s-2.1.7-3.6.7c-1.5 0-2.6-1.2-3.6-2.3C3 18.9 2 16 2 13.4c0-3.4 2.2-5.2 4.4-5.2 1.1 0 2 .4 2.7.9.7.5 1.3.9 2.1.9s1.4-.4 2.1-.9c.8-.5 1.6-.9 2.7-.9 1 .1 3.1.6 4.3 2.7-3.8 2.1-3.2 7.3-1.6 9.1z"/></svg>
+        </button>
+        <button class="sso-btn" type="button" title="Entrar com Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.3V12h2.3V9.7c0-2.3 1.4-3.6 3.5-3.6 1 0 2 .1 2 .1v2.2h-1.1c-1.1 0-1.5.7-1.5 1.4V12h2.6l-.4 2.9h-2.2v7A10 10 0 0 0 22 12"/></svg>
+        </button>
+        <button class="sso-btn" type="button" title="Entrar com X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 3h2.7l-6 7 7 9h-5.5l-4.2-5.4L6.3 19H3.6l6.4-7.5L3 3h5.6l3.7 4.9L17.5 3z"/></svg>
+        </button>
+        <button class="sso-btn" type="button" title="Entrar com E-mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm2 0 8 5 8-5H4zm16 12V9l-8 5-8-5v9h16z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-img" title="Logo (troque em imagens/logo.png)"></div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#colecoes">Coleções</a></li>
+          <li><a href="#contatos">Contatos</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="top-icons">
+      <div class="i user" title="Conta" role="button" tabindex="0" aria-label="Abrir login"></div>
+      <div class="i bag" title="Sacola">
+  <span id="bagBadge" class="bag-badge" hidden>0</span>
+</div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-cta">
+      <a class="btn" href="#produtos">Eu quero hoje mesmo</a>
+    </div>
+  </section>
+
+<section class="features">
+  <div class="container feature-grid">
+    
+    <article class="feature">
+      <div class="feature-icon" style="background-image:url('VELA_1.png');"></div>
+      <h3>Essência &amp; Bem-estar</h3>
+      <p>Crie um ambiente de paz e relaxamento para aliviar o estresse diário.</p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon" style="background-image:url('VELA_2.png');"></div>
+      <h3>Aroma &amp; Estilo</h3>
+      <p>Adicione personalidade e um toque de sofisticação à sua decoração.</p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon" style="background-image:url('VELA_3.png');"></div>
+      <h3>Luz &amp; Memória</h3>
+      <p>Transforme momentos simples em experiências inesquecíveis.</p>
+    </article>
+
+  </div>
+</section>
+
+
+  <section class="thematic" id="sobre">
+    <div class="container wrap">
+      <div>
+        <h2>Velas Temáticas</h2>
+        <p>Encante seus sentidos e transforme sua casa com a nossa exclusiva coleção de velas temáticas — a essência perfeita para celebrar cada ocasião especial com estilo e sofisticação.</p>
+        <div style="margin-top:16px">
+          <a class="btn ghost" href="#produtos" style="border-color:var(--line)">Eu quero hoje mesmo</a>
+        </div>
+      </div>
+<div class="img-stack">
+  <div class="img-slot" title="Troque por imagens/colecao.jpg"></div>
+</div>
+    </div>
+  </section>
+
+<section class="products" id="produtos">
+  <div class="container center">
+    <h2>Nossos Produtos</h2>
+    <div class="cards">
+      
+<article class="card">
+  <div class="img-slot" style="background-image:url('CAFÉ.png')"></div>
+  <div class="body">
+    <div class="muted" style="font-size:.92rem">Vela Aromática</div>
+    <h3>Café</h3>
+    <div class="price">R$ 35,00</div>
+  </div>
+  <div class="cta">
+    <button class="btn"
+            data-add
+            data-title="Vela Aromática – Café"
+            data-price="35.00"
+            data-img="CAFÉ.png"
+            data-desc="Fragrância intensa e aconchegante que desperta os sentidos.">
+      Adicionar ao carrinho
+    </button>
+  </div>
+</article>
+
+<article class="card">
+  <div class="img-slot" style="background-image:url('CANELA.png')"></div>
+  <div class="body">
+    <div class="muted" style="font-size:.92rem">Vela Aromática</div>
+    <h3>Canela</h3>
+    <div class="price">R$ 35,00</div>
+  </div>
+  <div class="cta">
+    <button class="btn"
+            data-add
+            data-title="Vela Aromática – Canela"
+            data-price="35.00"
+            data-img="CANELA.png"
+            data-desc="Doce e envolvente, perfeita para um clima acolhedor.">
+      Adicionar ao carrinho
+    </button>
+  </div>
+</article>
+
+<article class="card">
+  <div class="img-slot" style="background-image:url('LIMAO_SICILIANO.png')"></div>
+  <div class="body">
+    <div class="muted" style="font-size:.92rem">Vela Aromática</div>
+    <h3>Limão Siciliano</h3>
+    <div class="price">R$ 35,00</div>
+  </div>
+  <div class="cta">
+    <button class="btn"
+            data-add
+            data-title="Vela Aromática – Limão Siciliano"
+            data-price="35.00"
+            data-img="LIMAO_SICILIANO.png"
+            data-desc="Notas cítricas que refrescam e energizam o ambiente.">
+      Adicionar ao carrinho
+    </button>
+  </div>
+</article>
+
+<article class="card">
+  <div class="img-slot" style="background-image:url('COMBO.png')"></div>
+  <div class="body">
+    <div class="muted" style="font-size:.92rem">Vela Aromática</div>
+    <h3>Lavanda</h3>
+    <div class="price">R$ 90,00</div>
+  </div>
+  <div class="cta">
+    <button class="btn"
+            data-add
+            data-title="Vela Aromática – Lavanda (Combo)"
+            data-price="90.00"
+            data-img="COMBO.png"
+            data-desc="Relaxante e elegante, ajuda a acalmar e perfumar o lar.">
+      Adicionar ao carrinho
+    </button>
+  </div>
+</article>
+
+
+    </div>
+  </div>
+</section>
+
+
+<footer id="contatos" class="site-footer">
+  <div class="footer-igbar">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM17.8 6.2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+  </svg>
+  <a href="https://instagram.com/saromaticas" target="_blank" class="footer-ig">@SAROMATICAS</a>
+</div>
+  <div class="footer-inner">
+    <div class="footer-logo" title="Logo – troque a imagem no CSS"></div>
+
+    <div class="footer-col">
+      <h4>&nbsp;</h4> <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#destaques">Destaques</a></li>
+        <li><a href="#sobre">Velas Temáticas</a></li>
+        <li><a href="#produtos">Nossos Produtos</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>&nbsp;</h4>
+      <ul>
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#contatos">Contatos</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>&nbsp;</h4>
+      <ul>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#colecoes">Coleções</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-news">
+      <h4>Receba nossas novidades</h4>
+      <div class="nl">
+        <input type="email" placeholder="Digite seu e-mail">
+        <button type="button">Inscreva-se</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottomline"></div>
+</footer>
+
+
+<div class="cart-modal" id="cartModal" aria-hidden="true" role="dialog" aria-labelledby="cartTitle">
+  <div class="cart-card" role="document" aria-modal="true">
+    <button class="cart-close" type="button" aria-label="Fechar" data-cart-close>&times;</button>
+
+    <h3 class="cart-title" id="cartTitle">Carrinho</h3>
+
+    <div class="cart-list" id="cartList">
+      </div>
+
+    <div class="cart-footer">
+      <div class="cart-pay">
+        <label class="cart-pay-label">Alterar forma de pagamento:</label>
+        <div class="select-wrap">
+          <select id="cartPayment">
+            <option value="pix">PIX</option>
+            <option value="credito">Crédito</option>
+            <option value="debito">Débito</option>
+            <option value="boleto">Boleto</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+    </div>
+
+    <div class="cart-actions">
+      <button class="btn ghost" id="cartContinue">Continuar comprando</button>
+      <button class="btn" id="cartCheckout">Pagar total</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
